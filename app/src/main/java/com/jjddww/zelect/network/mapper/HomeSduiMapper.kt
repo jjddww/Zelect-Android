@@ -7,8 +7,9 @@ import com.jjddww.zelect.network.model.ExhibitionDataDto
 import com.jjddww.zelect.network.model.HomeComponentDto
 import com.jjddww.zelect.network.model.HomeSduiResponseDto
 import com.jjddww.zelect.network.model.ProductListDataDto
+import javax.inject.Inject
 
-class HomeSduiMapper(
+class HomeSduiMapper @Inject constructor(
     private val gson: Gson,
 ) {
 
@@ -24,7 +25,7 @@ class HomeSduiMapper(
         component: HomeComponentDto,
     ): HomeComponent? {
         return when (component.type) {
-            "exhibition" -> {
+            "exhibitions" -> {
                 val data = gson.fromJson(
                     component.data,
                     ExhibitionDataDto::class.java,
@@ -37,7 +38,7 @@ class HomeSduiMapper(
                 )
             }
 
-            "product_horizontal_list" -> {
+            "products" -> {
                 val data = gson.fromJson(
                     component.data,
                     ProductListDataDto::class.java,
@@ -51,7 +52,7 @@ class HomeSduiMapper(
                 )
             }
 
-            else -> null
+            else -> error("지원하지 않는 홈 컴포넌트 타입: ${component.type}")
         }
     }
 

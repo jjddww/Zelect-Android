@@ -4,12 +4,13 @@ import com.google.gson.JsonObject
 
 data class HomeSduiApiResponse(
     val success: Boolean,
-    val data: HomeSduiResponseDto
+    val data: HomeSduiResponseDto,
+    val message: String?
 )
 
 data class HomeSduiResponseDto(
     val schemaVersion: String,
-    val screeId: String,
+    val screenId: String,
     val components: List<HomeComponentDto>
 )
 

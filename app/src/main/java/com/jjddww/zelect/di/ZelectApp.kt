@@ -1,4 +1,7 @@
 package com.jjddww.zelect.di
 
-class ZelectApp {
-}
+import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
+
+@HiltAndroidApp
+class ZelectApp : Application()
