@@ -31,18 +31,6 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ZelectTheme {
-                val uiState by homeViewModel.uiState
-                    .collectAsStateWithLifecycle()
-
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                ) { innerPadding ->
-                    HomeScreen(
-                        uiState = uiState,
-                        onRetry = homeViewModel::loadHome,
-                        modifier = Modifier.padding(innerPadding),
-                    )
-                }
             }
         }
     }

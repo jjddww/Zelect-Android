@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.jjddww.zelect.network.component.HomeComponent
-import com.jjddww.zelect.viewmodel.uistate.HomeUiState
 
 @Composable
 fun HomeScreen(
